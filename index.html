@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="ja" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Horumon.えいた | 小伝馬町の焼肉・ホルモン</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --c-black: #050505;
+        --c-dark: #12100e;
+        --c-gray-dark: #2a2624;
+        --c-gray-light: #8a8684;
+        --c-text-main: #ebe9e4;
+        --c-text-sub: #b0ada8;
+        --c-gold: #c2a36d;
+        --c-gold-dark: #8c7347;
+      }
+
+      body {
+        margin: 0;
+        padding: 0;
+        background-color: var(--c-black);
+        color: var(--c-text-main);
+        font-family: 'Noto Serif JP', serif;
+        font-weight: 300;
+        line-height: 1.8;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+
+      h1,
+      h2,
+      h3,
+      h4,
+      h5,
+      h6 {
+        margin: 0 0 16px;
+        font-weight: 400;
+        color: var(--c-text-main);
+        letter-spacing: 0.08em;
+        line-height: 1.4;
+        text-wrap: balance;
+      }
+
+      p {
+        margin: 0 0 16px;
+        text-wrap: pretty;
+      }
+
+      .keep-word {
+        display: inline-block;
+        white-space: nowrap;
+      }
+
+      a {
+        color: var(--c-gold);
+        text-decoration: none;
+      }
+
+      img {
+        max-width: 100%;
+        height: auto;
+        display: block;
+      }
+
+      .container {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+
+      .section {
+        padding: clamp(60px, 10vw, 120px) 0;
+      }
+
+      .bg-dark {
+        background-color: var(--c-dark);
+        border-top: 1px solid var(--c-gray-dark);
+        border-bottom: 1px solid var(--c-gray-dark);
+      }
+
+      .section-title {
+        text-align: center;
+        font-size: clamp(1.5rem, 4vw, 2rem);
+        margin-bottom: clamp(40px, 8vw, 64px);
+        color: var(--c-gold);
+      }
+
+      .section-title::after {
+        content: '';
+        display: block;
+        width: 32px;
+        height: 1px;
+        background-color: var(--c-gold-dark);
+        margin: 24px auto 0;
+      }
+
+      /* Header & Nav */
+      .header {
+        position: sticky;
+        top: 0;
+        background-color: rgba(5, 5, 5, 0.92);
+        border-bottom: 1px solid var(--c-gray-dark);
+        z-index: 1000;
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+      }
+
+      .header-inner {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px 24px;
+        padding: 16px 20px;
+        max-width: 1080px;
+        margin: 0 auto;
+      }
+
+      .logo {
+        font-size: 1.1rem;
+        font-weight: 500;
+        letter-spacing: 0.1em;
+        color: var(--c-text-main);
+      }
+
+      .nav-links {
+        display: flex;
+        flex-wrap: nowrap;
+        gap: 16px 20px;
+        overflow-x: auto;
+        white-space: nowrap;
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+      }
+      .nav-links::-webkit-scrollbar {
+        display: none;
+      }
+
+      .nav-links a {
+        color: var(--c-text-sub);
+        font-size: 0.85rem;
+        letter-spacing: 0.05em;
+      }
+
+      /* Buttons */
+      .btn-group {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 16px;
+        margin-top: 32px;
+      }
+
+      .btn-group.center {
+        justify-content: center;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 48px;
+        padding: 0 32px;
+        font-size: 0.95rem;
+        letter-spacing: 0.08em;
+        border: 1px solid var(--c-gold);
+        color: var(--c-gold);
+        background-color: rgba(0, 0, 0, 0.4);
+        text-align: center;
+      }
+
+      .btn-primary {
+        background-color: var(--c-gold);
+        color: var(--c-black);
+        font-weight: 500;
+      }
+
+      /* Hero */
+      .hero {
+        position: relative;
+        padding: clamp(100px, 20vw, 200px) 20px;
+        display: flex;
+        align-items: center;
+        overflow: hidden;
+      }
+
+      .hero-bg {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center center;
+        transform: scale(1.02);
+        z-index: -2;
+        background-color: var(--c-black);
+        pointer-events: none;
+      }
+
+      .hero-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(135deg, rgba(5, 5, 5, 0.9) 0%, rgba(5, 5, 5, 0.58) 100%);
+        z-index: -1;
+      }
+
+      .hero-content {
+        max-width: 1080px;
+        margin: 0 auto;
+        width: 100%;
+      }
+
+      .hero-kicker {
+        color: var(--c-gold);
+        font-size: 0.85rem;
+        letter-spacing: 0.2em;
+        margin-bottom: 24px;
+        display: block;
+      }
+
+      .hero-title {
+        font-size: clamp(1.8rem, 5vw, 3rem);
+        line-height: 1.3;
+        margin-bottom: 24px;
+        max-width: 13.5em;
+        word-break: keep-all;
+        overflow-wrap: normal;
+      }
+
+      .hero-desc {
+        font-size: clamp(1rem, 2.5vw, 1.1rem);
+        color: var(--c-text-sub);
+        max-width: 600px;
+      }
+
+      /* Signature Gallery */
+      .gallery-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 32px;
+      }
+
+      @media (min-width: 768px) {
+        .gallery-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .nav-links {
+          flex-wrap: wrap;
+          overflow: visible;
+          white-space: normal;
+        }
+      }
+
+      .gallery-card {
+        background-color: var(--c-dark);
+        padding: 12px;
+        border: 1px solid var(--c-gray-dark);
+      }
+
+      .gallery-img {
+        width: 100%;
+        aspect-ratio: 4/3;
+        object-fit: cover;
+        object-position: center center;
+      }
+
+      /* Concept */
+      .concept-inner {
+        max-width: 720px;
+        margin: 0 auto;
+        text-align: center;
+      }
+
+      .concept-text {
+        font-size: clamp(1rem, 2.5vw, 1.1rem);
+        line-height: 2;
+        margin-bottom: 24px;
+      }
+
+      /* Menu Highlights */
+      .menu-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 48px;
+        align-items: center;
+      }
+
+      @media (min-width: 860px) {
+        .menu-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+
+      .menu-item {
+        margin-bottom: 40px;
+      }
+
+      .menu-item:last-child {
+        margin-bottom: 0;
+      }
+
+      .menu-item-title {
+        font-size: 1.25rem;
+        color: var(--c-gold);
+        margin-bottom: 12px;
+        word-break: keep-all;
+        overflow-wrap: normal;
+      }
+
+      .menu-item-desc {
+        color: var(--c-text-sub);
+        font-size: 0.95rem;
+      }
+
+      .menu-images {
+        display: grid;
+        gap: 24px;
+      }
+
+      .menu-img {
+        border: 1px solid var(--c-gray-dark);
+        aspect-ratio: 4/3;
+        object-fit: cover;
+        object-position: center center;
+      }
+
+      /* Reservation */
+      .reservation-wrap {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 40px;
+        align-items: center;
+      }
+
+      @media (min-width: 860px) {
+        .reservation-wrap {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+
+      .res-img-box {
+        padding: 12px;
+        background-color: var(--c-black);
+        border: 1px solid var(--c-gray-dark);
+      }
+
+      .res-img {
+        aspect-ratio: 4/5;
+        object-fit: cover;
+        object-position: center center;
+      }
+
+      .res-info {
+        text-align: center;
+      }
+
+      .res-lead {
+        font-size: 1.1rem;
+        margin-bottom: 24px;
+        word-break: keep-all;
+        overflow-wrap: normal;
+      }
+
+      .res-tel {
+        display: block;
+        font-size: clamp(2rem, 6vw, 2.5rem);
+        color: var(--c-gold);
+        margin-bottom: 32px;
+        letter-spacing: 0.05em;
+      }
+
+      .res-note {
+        font-size: 0.9rem;
+        color: var(--c-text-sub);
+        margin-bottom: 8px;
+      }
+
+      /* Info Lists */
+      .info-list {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        border-top: 1px solid var(--c-gray-dark);
+      }
+
+      .info-row {
+        display: flex;
+        flex-direction: column;
+        padding: 24px 0;
+        border-bottom: 1px solid var(--c-gray-dark);
+      }
+
+      @media (min-width: 768px) {
+        .info-row {
+          flex-direction: row;
+        }
+      }
+
+      .info-dt {
+        width: 200px;
+        flex-shrink: 0;
+        color: var(--c-gold);
+        font-weight: 400;
+        margin-bottom: 12px;
+      }
+
+      @media (min-width: 768px) {
+        .info-dt {
+          margin-bottom: 0;
+        }
+      }
+
+      .info-dd {
+        flex-grow: 1;
+        color: var(--c-text-main);
+      }
+
+      .clean-list {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .clean-list li {
+        margin-bottom: 8px;
+      }
+
+      .clean-list li:last-child {
+        margin-bottom: 0;
+      }
+
+      /* Map */
+      .map-wrap {
+        margin-top: 48px;
+        border: 1px solid var(--c-gray-dark);
+        padding: 8px;
+        background-color: var(--c-dark);
+      }
+
+      .map-iframe {
+        width: 100%;
+        aspect-ratio: 16/9;
+        min-height: 300px;
+        border: none;
+        display: block;
+        filter: grayscale(100%) invert(90%) contrast(85%);
+      }
+
+      /* Footer */
+      .footer {
+        padding: 60px 20px;
+        text-align: center;
+        border-top: 1px solid var(--c-gray-dark);
+        background-color: var(--c-black);
+      }
+
+      .footer-note {
+        font-size: 0.8rem;
+        color: var(--c-gray-light);
+        margin-bottom: 8px;
+      }
+
+      .footer-links {
+        margin: 24px 0;
+      }
+
+      .footer-links a {
+        margin: 0 12px;
+        font-size: 0.85rem;
+      }
+
+      .copy {
+        font-size: 0.8rem;
+        color: var(--c-gray-light);
+        letter-spacing: 0.1em;
+      }
+
+      @media (max-width: 767px) {
+        .header-inner {
+          align-items: flex-start;
+        }
+        .nav-links {
+          width: 100%;
+          padding-bottom: 2px;
+        }
+        .btn-group {
+          gap: 12px;
+        }
+        .btn-group .btn,
+        .res-info .btn {
+          width: 100%;
+        }
+        .hero {
+          min-height: 88svh;
+          padding-top: 120px;
+          padding-bottom: 88px;
+        }
+        .hero-desc {
+          max-width: 32rem;
+        }
+        .hero-bg {
+          object-position: center center;
+          transform: scale(1.03);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="header">
+      <div class="header-inner">
+        <div class="logo">Horumon.えいた</div>
+        <nav class="nav-links">
+          <a href="#signature">看板の一皿</a>
+          <a href="#concept">想い</a>
+          <a href="#menu">おすすめ</a>
+          <a href="#reservation">ご予約</a>
+          <a href="#shop-info">店舗情報</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <video
+          class="hero-bg"
+          autoplay
+          muted
+          loop
+          playsinline
+          preload="auto"
+          poster="assets/images/hero_poster.jpg"
+          aria-label="Horumon.えいたの肉のクローズアップ映像"
+        >
+          <source src="assets/video/hero_video.mp4" type="video/mp4" />
+        </video>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+          <span class="hero-kicker">KODENMACHO / YAKINIKU & HORUMON</span>
+          <h1 class="hero-title">極上の肉、静かな余韻。</h1>
+          <p class="hero-desc">
+            小伝馬町の夜を彩る、艶やかな肉の気配。静かに食欲を高める一皿を、こだわりの空間でお楽しみください。
+          </p>
+          <div class="btn-group">
+            <a href="tel:03-3527-3237" class="btn btn-primary">電話で予約する</a>
+            <a href="https://www.instagram.com/horumon.eita/" target="_blank" rel="noopener noreferrer" class="btn"
+              >Instagramを見る</a
+            >
+          </div>
+        </div>
+      </section>
+
+      <section id="signature" class="section bg-dark">
+        <div class="container">
+          <h2 class="section-title">看板の一皿</h2>
+          <div class="gallery-grid">
+            <div class="gallery-card">
+              <img src="assets/images/signature_group.jpg" alt="食べログマガジン掲載の肉集合写真" class="gallery-img" />
+            </div>
+            <div class="gallery-card">
+              <img src="assets/images/olive_beef_harami.jpg" alt="食べログマガジン掲載のオリーブ牛ハラミ" class="gallery-img" />
+            </div>
+            <div class="gallery-card">
+              <img src="assets/images/menu_meat.jpg" alt="食べログマガジン掲載の肉写真" class="gallery-img" />
+            </div>
+            <div class="gallery-card">
+              <img src="assets/images/reviewer_meat.jpg" alt="食べログマガジン掲載のレビュアー投稿肉写真" class="gallery-img" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="concept" class="section">
+        <div class="container concept-inner">
+          <h2 class="section-title">想い</h2>
+          <p class="concept-text">
+            選び抜かれた香川県産オリーブ牛と、鮮度を極めた<span class="keep-word">ホルモン</span>。とりわけ都内では出会いの少ないオリーブ牛ハラミを、香川県で130年の歴史を重ねる精肉店から直送で迎え、一皿ごとの輪郭を静かに磨き上げています。
+          </p>
+          <p class="concept-text">
+            脂の艶、立ち上る香り、口に入れた瞬間の余韻。その一皿ごとの美しさを、落ち着いた時間の中でご堪能ください。
+          </p>
+        </div>
+      </section>
+
+      <section id="menu" class="section bg-dark">
+        <div class="container">
+          <h2 class="section-title">おすすめ</h2>
+          <div class="menu-grid">
+            <div class="menu-list-wrap">
+              <div class="menu-item">
+                <h3 class="menu-item-title">オリーブ牛ハラミ　3,650円</h3>
+                <p class="menu-item-desc">
+                  しなやかな繊維に、深く澄んだ旨みを宿す一皿。都内でも扱いの少ない香川県産オリーブ牛のハラミを主役に、噛むほどに広がる上品な余韻をお楽しみいただけます。
+                </p>
+              </div>
+              <div class="menu-item">
+                <h3 class="menu-item-title">オリーブ牛精肉　2,000〜3,000円</h3>
+                <p class="menu-item-desc">
+                  香川県で130年の歴史を持つ精肉店から届くオリーブ牛を、その日の状態に合わせてご用意。艶やかな脂と端正な赤身が織りなす、静かな贅沢を映すおすすめです。
+                </p>
+              </div>
+            </div>
+            <div class="menu-images">
+              <img src="assets/images/olive_beef_harami.jpg" alt="食べログマガジン掲載のオリーブ牛ハラミ" class="menu-img" />
+              <img src="assets/images/menu_meat.jpg" alt="食べログマガジン掲載のメニューリニューアル肉写真" class="menu-img" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="reservation" class="section">
+        <div class="container">
+          <h2 class="section-title">ご予約</h2>
+          <div class="reservation-wrap">
+            <div class="res-img-box">
+              <img src="assets/images/interior.jpg" alt="食べログマガジン掲載の内装写真" class="res-img" />
+            </div>
+            <div class="res-info">
+              <p class="res-lead">ご予約はお電話、またはInstagram DMにて承ります。</p>
+              <a href="tel:03-3527-3237" class="res-tel">03-3527-3237</a>
+              <p class="res-note">InstagramのDMからもご予約が可能です。</p>
+              <p class="res-note">【希望日時】【人数】【席希望】【お名前】【電話番号】をお知らせください。</p>
+              <div class="btn-group center">
+                <a href="https://www.instagram.com/horumon.eita/" target="_blank" rel="noopener noreferrer" class="btn">Instagram DMを開く</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="shop-info" class="section bg-dark">
+        <div class="container">
+          <h2 class="section-title">席・店舗情報・アクセス</h2>
+          <ul class="info-list">
+            <li class="info-row">
+              <div class="info-dt">住所</div>
+              <div class="info-dd">東京都中央区日本橋小伝馬町16-14 リェール日本橋 102</div>
+            </li>
+            <li class="info-row">
+              <div class="info-dt">最寄り駅</div>
+              <div class="info-dd">
+                <ul class="clean-list">
+                  <li>東京メトロ日比谷線 小伝馬町駅 徒歩2分</li>
+                  <li>JR総武本線 馬喰町駅 徒歩3分</li>
+                </ul>
+              </div>
+            </li>
+            <li class="info-row">
+              <div class="info-dt">営業時間</div>
+              <div class="info-dd">
+                <ul class="clean-list">
+                  <li>月-金 17:00-23:00（L.O. 料理22:00 / ドリンク22:30）</li>
+                  <li>土 16:00-23:00（L.O. 料理22:00 / ドリンク22:30）</li>
+                  <li>日 16:00-22:00（L.O. 料理21:15 / ドリンク21:30）</li>
+                  <li>祝日 16:00-22:00（L.O. 料理21:30 / ドリンク21:40）</li>
+                  <li>祝前日・祝後日 17:00-23:00（L.O. 料理22:30 / ドリンク22:40）</li>
+                </ul>
+              </div>
+            </li>
+            <li class="info-row">
+              <div class="info-dt">ご予算の目安</div>
+              <div class="info-dd">￥10,000〜￥14,999</div>
+            </li>
+            <li class="info-row">
+              <div class="info-dt">お支払い</div>
+              <div class="info-dd">
+                <ul class="clean-list">
+                  <li>カード可（VISA、Master、JCB、AMEX、Diners）</li>
+                  <li>電子マネー可 / QRコード決済可</li>
+                </ul>
+              </div>
+            </li>
+            <li class="info-row">
+              <div class="info-dt">座席・個室・貸切</div>
+              <div class="info-dd">
+                <ul class="clean-list">
+                  <li>全44席（テーブル席、カウンター席）</li>
+                  <li>個室あり（6名様×2部屋、最大12名様）</li>
+                  <li>貸切可（20名様〜50名様）</li>
+                </ul>
+              </div>
+            </li>
+            <li class="info-row">
+              <div class="info-dt">喫煙・駐車場</div>
+              <div class="info-dd">
+                <ul class="clean-list">
+                  <li>分煙（20:00までは禁煙、以降加熱式たばこのみ可）</li>
+                  <li>駐車場なし（近隣にコインパーキングあり）</li>
+                </ul>
+              </div>
+            </li>
+            <li class="info-row">
+              <div class="info-dt">お知らせ</div>
+              <div class="info-dd">日々の空席情報や限定メニューは、Instagramのストーリーをご覧ください。</div>
+            </li>
+            <li class="info-row">
+              <div class="info-dt">Languages</div>
+              <div class="info-dd">
+                <ul class="clean-list">
+                  <li>English: Reservations accepted via phone or Instagram DM.</li>
+                  <li>한국어: 예약은 전화 또는 인스타그램 DM으로 가능합니다.</li>
+                </ul>
+              </div>
+            </li>
+          </ul>
+
+          <div class="map-wrap">
+            <iframe
+              class="map-iframe"
+              src="https://maps.google.com/maps?q=東京都中央区日本橋小伝馬町16-14&t=&z=16&ie=UTF8&iwloc=&output=embed"
+              title="Google Map"
+              loading="lazy"
+            ></iframe>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p class="footer-note">※本ページはGoogle Maps、食べログ、食べログマガジン掲載情報を参照して作成されています。</p>
+      <div class="footer-links">
+        <a href="https://tabelog.com/tokyo/A1302/A130204/13320767/" target="_blank" rel="noopener noreferrer"
+          >食べログ</a
+        >
+        <a href="https://www.instagram.com/horumon.eita/" target="_blank" rel="noopener noreferrer">Instagram</a>
+      </div>
+      <p class="copy">&copy; Horumon.えいた</p>
+    </footer>
+  </body>
+</html>
