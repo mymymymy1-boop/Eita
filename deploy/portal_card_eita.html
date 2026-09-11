@@ -1,0 +1,14 @@
+<!--
+  ポータル apps.bizsp.net 用「焼肉屋えいた」カード（手動追加用の参考）
+  通常は deploy/add_portal_card.py が既存カードの構造を複製して自動追加するので、このファイルは
+  自動追加に失敗したときの控え。/opt/apps/portal/index.html の
+  「💼 仕事＆プライベート」ジャンルの <div class="grid"> 直後に、既存カードと同じクラス名で入れる。
+  リンク先: DNS 設定前は /eita/ 、eita.bizsp.net が HTTPS 化されたら https://eita.bizsp.net/
+  件数バッジ（仕事＆プライベートの数字）も +1 すること。
+-->
+<a data-app="eita" class="card" href="/eita/">
+  <span class="badge-new">NEW</span>
+  <div class="card-icon">🥩</div>
+  <h3 class="card-title">焼肉屋えいた</h3>
+  <p class="card-desc">小伝馬町の焼肉・ホルモン「Horumon.えいた」公式サイト（電話・Instagram予約）</p>
+</a>
