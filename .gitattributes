@@ -1,3 +1,5 @@
 *.conf text eol=lf
 *.sh text eol=lf
 *.md text eol=lf
+*.py text eol=lf
+deploy/*.html text eol=lf
